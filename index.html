@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For My Aani ❤️</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff9ecb, #ff6fa8);
+    overflow-x: hidden;
+    color: #fff;
+    text-align: center;
+    position: relative;
+    height: 100vh;
+  }
+
+  /* FLOATING HEARTS */
+  .heart {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 25px;
+    animation: floatUp 6s linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-800px) scale(1.8); opacity: 0; }
+  }
+
+  .container {
+    padding: 40px 20px;
+    position: relative;
+    z-index: 10;
+  }
+
+  h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    animation: fadeIn 2s ease;
+  }
+
+  h3 {
+    font-weight: 400;
+    margin-top: -10px;
+    animation: fadeIn 2.5s ease;
+  }
+
+  .player-box {
+    margin: 40px auto;
+    background: rgba(255,255,255,0.2);
+    padding: 25px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 450px;
+    backdrop-filter: blur(6px);
+    animation: floatUpFade 1.5s ease;
+  }
+
+  @keyframes floatUpFade {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  audio {
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .lyrics-box {
+    margin-top: 40px;
+    background: rgba(255,255,255,0.15);
+    padding: 20px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+    animation: fadeIn 2.5s ease;
+  }
+
+  .lyrics-line {
+    font-size: 1.2rem;
+    margin: 12px 0;
+    opacity: 0.6;
+    transition: 0.3s;
+  }
+
+  .lyrics-line.active {
+    opacity: 1;
+    color: #fff;
+    font-weight: 600;
+    transform: scale(1.05);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEARTS GENERATED IN JS -->
+
+<div class="container">
+  <h1>For My Aani ❤️</h1>
+  <h3>A song from your Pupulu</h3>
+
+  <div class="player-box">
+    <h2>Your Song</h2>
+    <audio id="song" controls>
+      <source src="aani_song.mp3" type="audio/mp3" />
+    </audio>
+  </div>
+
+  <div class="lyrics-box" id="lyricsBox"></div>
+</div>
+
+<script>
+  // HEART ANIMATION GENERATOR
+  for (let i = 0; i < 35; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = Math.random() * 100 + "vh";
+    heart.style.fontSize = (20 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+  }
+
+  // LYRICS SYNC
+  const audio = document.getElementById("song");
+  const lyricsBox = document.getElementById("lyricsBox");
+
+  const lyrics = [
+    { time: 18, text: "At that college function, standing in the crowd so bright," },
+    { time: 24, text: "The moment that I saw you, something in me came alive." },
+    { time: 31, text: "Every little smile of yours touched my heart so quietly," },
+    { time: 38, text: "Every step you walked that day took a piece of heart from me." },
+    { time: 46, text: "And on our very first call, your voice felt soft and warm," },
+    { time: 53, text: "Just a little ‘hello’ from you turned my whole world into yours." },
+    { time: 63, text: "Aani… you’re my very first dream," },
+    { time: 69, text: "The sweetest truth my heart has ever seen." },
+    { time: 76, text: "Every day I’m falling more, deeper into you." },
+    { time: 85, text: "Pupulu belongs to you, this heart is tied to you." },
+    { time: 96, text: "Our first date at the movies — but who was watching the screen?" },
+    { time: 104, text: "I only saw your pretty eyes glowing softly in the dark with me." },
+    { time: 113, text: "Your shy smile made my night, that moment felt so right." },
+    { time: 120, text: "Forget the movie, you were the show — you were my whole spotlight." },
+    { time: 130, text: "Even our very first fight taught me how much you mean," },
+    { time: 136, text: "I brought you flowers every time just to say ‘sorry, my queen.’" },
+    { time: 146, text: "Aani… you’re my destiny, you are the miracle God wrote for me." },
+    { time: 158, text: "I will stand with you forever through every rise and fall." },
+    { time: 168, text: "Just hold my hand forever love, and I’ll handle it all." }
+  ];
+
+  lyrics.forEach((line, index) => {
+    const div = document.createElement("div");
+    div.className = "lyrics-line";
+    div.id = "line-" + index;
+    div.textContent = line.text;
+    lyricsBox.appendChild(div);
+  });
+
+  function updateLyrics() {
+    const current = audio.currentTime;
+
+    lyrics.forEach((line, i) => {
+      const el = document.getElementById("line-" + i);
+      if (current >= line.time && (i === lyrics.length - 1 || current < lyrics[i + 1].time)) {
+        el.classList.add("active");
+      } else {
+        el.classList.remove("active");
+      }
+    });
+  }
+
+  audio.addEventListener("timeupdate", updateLyrics);
+</script>
+
+</body>
+</html>
